@@ -1,0 +1,8 @@
+- name: Facebook
+  url: "https://facebook.com/yourpage"
+- name: YouTube
+  url: "https://youtube.com/@yourchannel"
+- name: Instagram
+  url: "https://instagram.com/yourhandle"
+- name: Email
+  url: "mailto:you@example.com"

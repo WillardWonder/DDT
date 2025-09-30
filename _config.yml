@@ -1,0 +1,9 @@
+title: "Daddy Daughter Trapping Supplies"
+description: "Family story, field-tested gear, and helpful tips."
+theme: minima
+url: "https://<your-gh-username>.github.io"
+# Allow scanning for static images in /assets
+include:
+  - assets
+collections: {}
+permalink: /:title/

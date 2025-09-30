@@ -1,0 +1,31 @@
+{% comment %}
+Inputs:
+  product_number (1..10)
+  img_path (computed outside)
+  title (defaults to "Product N")
+Behavior:
+  - Shows image only if found in static_files.
+  - Buy button uses external_store_url if provided, else disabled/placeholder.
+{% endcomment %}
+{% assign img_file = site.static_files | where: "path", img_path | first %}
+<article class="product-card" style="border:1px solid #ddd;padding:1rem;margin:0 0 1rem 0;border-radius:.5rem;">
+  <div class="media" style="text-align:center;">
+    {% if img_file %}
+      <img src="{{ img_path }}" alt="{{ title }}" loading="lazy" style="max-width:100%;height:auto;">
+    {% else %}
+      <div style="padding:2rem;border:1px dashed #ccc;color:#888;">Image coming soon</div>
+    {% endif %}
+  </div>
+  <h3 style="margin:.75rem 0 0 0;">{{ title }}</h3>
+  <p class="price" style="margin:.25rem 0 1rem 0;">Price: TBD {{ site.data.settings.currency }}</p>
+
+  {% if site.data.settings.external_store_url and site.data.settings.external_store_url != "" %}
+    <a class="btn" href="{{ site.data.settings.external_store_url }}" target="_blank" rel="noopener" style="display:inline-block;padding:.5rem 1rem;background:#2C2C2C;color:#fff;border-radius:.375rem;text-decoration:none;">
+      {{ site.data.settings.buy_label }}
+    </a>
+  {% else %}
+    <button type="button" disabled aria-disabled="true" title="External store coming soon" style="padding:.5rem 1rem;background:#aaa;color:#fff;border:none;border-radius:.375rem;opacity:.75;cursor:not-allowed;">
+      {{ site.data.settings.buy_label }}
+    </button>
+  {% endif %}
+</article>
